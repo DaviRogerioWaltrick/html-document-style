@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[[Document title, month year]]</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<!-- TEMPLATE: analysis page. Copy, fill every [[placeholder]], delete sections you do not need, then run scripts/build.py. -->
+<header class="top">
+  <div class="wrap">
+    <h1>[[Document title, month year]]</h1>
+    <p>[[Owner]] &middot; [[One line on what this document decides or explains]]</p>
+    <div class="badges">
+      <span class="badge">[[Status: Draft for decision]]</span>
+      <span class="badge">[[Data as of Date]]</span>
+      <span class="badge">[[Source: file or system name]]</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#summary">Summary</a>
+    <a href="#position">Position</a>
+    <a href="#options">Options</a>
+    <a href="#projection">Projection</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#checks">Verified / Check</a>
+    <a href="#dates">Dates</a>
+    <a href="#sources">Sources</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</nav>
+<main class="wrap page">
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p class="lede">[[Two sentences: the situation and what the document recommends or asks.]]</p>
+  <div class="grid kpis">
+    <div class="kpi"><div class="l">[[Metric one]]</div><div class="v">[[$000]]</div><div class="s">[[Context line]]</div></div>
+    <div class="kpi"><div class="l">[[Metric two]]</div><div class="v">[[$000]]</div><div class="s">[[Context line]]</div></div>
+    <div class="kpi"><div class="l">[[Metric three]]</div><div class="v">[[$000]]</div><div class="s">[[Context line]]</div></div>
+    <div class="kpi"><div class="l">[[Metric four]]</div><div class="v">[[$000]]</div><div class="s">[[Context line]]</div></div>
+  </div>
+  <div class="note"><strong>Main risk.</strong> [[One or two sentences with the size of the risk in numbers.]]</div>
+  <h3>What the document says</h3>
+  <ul class="clean">
+    <li><strong>[[Finding one]]:</strong> [[evidence in one sentence]].</li>
+    <li><strong>[[Finding two]]:</strong> [[evidence in one sentence]].</li>
+    <li><strong>[[Finding three]]:</strong> [[evidence in one sentence]].</li>
+  </ul>
+</section>
+
+<section id="position">
+  <h2>Where you stand</h2>
+  <p class="lede">Source: [[file, statement or system with date]].</p>
+  <div class="cols">
+    <div>
+      <h3>Change since [[previous period]]</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>Line</th><th class="n">Before</th><th class="n">Now</th><th class="n">Change</th></tr></thead>
+        <tbody>
+          <tr><td>[[Line A]]</td><td class="n">100.00</td><td class="n">120.00</td><td class="n pos">+20.00</td></tr>
+          <tr><td>[[Line B]]</td><td class="n">80.00</td><td class="n">70.00</td><td class="n neg">&minus;10.00</td></tr>
+          <tr class="total"><td>[[Total]]</td><td class="n">180.00</td><td class="n">190.00</td><td class="n">+10.00</td></tr>
+        </tbody></table></div>
+      <p class="small">[[One sentence that explains the largest movement.]]</p>
+    </div>
+    <div>
+      <h3>[[Second table title]]</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>Item</th><th class="n">Value</th></tr></thead>
+        <tbody>
+          <tr><td>[[Item]]</td><td class="n">0.00</td></tr>
+          <tr class="total"><td>[[Total]]</td><td class="n">0.00</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="options">
+  <h2>Options</h2>
+  <p class="lede">[[What the reader is choosing between and the rule that applies to all options.]]</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Option</th><th class="n">Cost</th><th class="n">Result</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>[[Option A]]</td><td class="n">0</td><td class="n">0</td><td>[[Why it fits or fails]]</td></tr>
+      <tr class="hl"><td>[[Option B, recommended]]</td><td class="n">0</td><td class="n">0</td><td>[[Why it fits]]</td></tr>
+      <tr><td>[[Option C]]</td><td class="n">0</td><td class="n">0</td><td>[[Why it fails]]</td></tr>
+    </tbody></table></div>
+  <div class="note warn">[[Constraint or irreversible step the reader must see before choosing.]]</div>
+</section>
+
+<section id="projection">
+  <h2>Projection</h2>
+  <p class="lede">[[What is projected, to which date, with which reference line. Illustrative values below.]]</p>
+  <div class="controls">
+    <div class="ctl"><label>Scenario</label>
+      <div class="seg" id="ctlScn">
+        <button type="button" data-v="a" aria-pressed="true">Scenario A</button>
+        <button type="button" data-v="b" aria-pressed="false">Scenario B</button>
+      </div></div>
+  </div>
+  <div id="projChart"></div>
+  <div class="note" id="projNote"></div>
+  <h3>Method and limits</h3>
+  <ul class="clean">
+    <li>[[Model period, inputs held flat, what is excluded.]]</li>
+    <li>[[Which parameters are sourced (anchors) and which are assumptions.]]</li>
+    <li>Projections come from a model with stated assumptions and are not forecasts.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions</h2>
+  <p class="lede">Recorded from your answers on [[date]].</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>#</th><th>Decision</th><th>Your answer</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>[[Decision]]</td><td>[[Answer]]</td><td><span class="tag t-ok">Decided</span></td></tr>
+      <tr><td>2</td><td>[[Decision]]</td><td>[[Answer]]</td><td><span class="tag t-warn">Open</span></td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="checks">
+  <h2>Verified facts and items to check</h2>
+  <p class="lede">Kept as two separate lists.</p>
+  <div class="cols">
+    <div>
+      <h3><span class="tag t-ok">Verified</span> Known facts</h3>
+      <ul class="clean">
+        <li>[[Fact, with its source in brackets.]]</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="tag t-warn">Check</span> Not yet verified</h3>
+      <ul class="clean">
+        <li>[[Item, and what would verify it.]]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="dates">
+  <h2>Key dates</h2>
+  <div class="tscroll"><table>
+    <thead><tr><th>Date</th><th>Event</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>[[Date]]</td><td>[[Event]]</td><td>[[Action]]</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="clean small">
+    <li><a href="[[https://example.com]]">[[Publisher, title]]</a></li>
+  </ul>
+</section>
+
+<footer>
+  Prepared for [[audience]]. Figures are illustrative and as of [[date]]. This file is self-contained and loads nothing from the internet.
+</footer>
+</main>
+
+<script src="base.js"></script>
+<script>
+Doc.cfg.symbol = "$";
+const DATA = { a: [120000, 150000, 190000], b: [100000, 130000, 160000] };   // illustrative placeholder values
+const NOTE = { a: "[[One sentence on scenario A.]]", b: "[[One sentence on scenario B.]]" };
+function render(v){
+  Doc.bar("projChart", {
+    label: "Projected value by option",
+    items: [{label:"[[Option A]]", value:DATA[v][0]}, {label:"[[Option B]]", value:DATA[v][1]}, {label:"[[Option C]]", value:DATA[v][2]}],
+    ref: {value: 140000, label: "Reference"},
+    colorBy: x => x >= 140000 ? "var(--bar2)" : "var(--bar)"
+  });
+  document.getElementById("projNote").innerHTML = NOTE[v];
+}
+Doc.seg("ctlScn", render);
+render("a");
+</script>
+</body>
+</html>

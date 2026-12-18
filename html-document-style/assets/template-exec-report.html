@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[[Report title, period]]</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<!-- TEMPLATE: C-level report. Answer first, evidence second, detail last. Replace every [[placeholder]] and all illustrative chart data. -->
+<header class="top">
+  <div class="wrap">
+    <h1>[[Report title]]</h1>
+    <p>Prepared for [[audience]] &middot; by [[author or team]]</p>
+    <div class="badges">
+      <span class="badge">[[Period: Qn YYYY]]</span>
+      <span class="badge">[[Data as of Date]]</span>
+      <span class="badge">[[Status: Final / Draft]]</span>
+      <span class="badge">[[Replace placeholder data]]</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#summary">Executive summary</a>
+    <a href="#performance">Performance</a>
+    <a href="#outlook">Outlook</a>
+    <a href="#risks">Risks</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#appendix">Appendix</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</nav>
+<main class="wrap page">
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="ask">
+    <div class="l">Decision requested</div>
+    <p>[[One sentence: what you need approved, by whom, by when.]]</p>
+  </div>
+  <p class="lede">[[Two sentences: the headline result and the single most important reason for it.]]</p>
+  <div class="grid kpis">
+    <div class="kpi"><div class="l">Revenue</div><div class="v">$4.8M</div><div class="d up">+6.2% vs plan</div><div class="s">[[Prior quarter $4.5M]]</div></div>
+    <div class="kpi"><div class="l">Gross margin</div><div class="v">41.0%</div><div class="d down">&minus;1.5 pts vs plan</div><div class="s">[[Prior quarter 42.1%]]</div></div>
+    <div class="kpi"><div class="l">Cash</div><div class="v">$1.9M</div><div class="d flat">On plan</div><div class="s">[[Runway 14 months]]</div></div>
+    <div class="kpi"><div class="l">[[Fourth metric]]</div><div class="v">[[0]]</div><div class="d flat">[[vs plan]]</div><div class="s">[[Context]]</div></div>
+  </div>
+  <h3>Three messages</h3>
+  <ol class="clean">
+    <li><strong>[[Message one, with a number]].</strong> [[Why it matters.]]</li>
+    <li><strong>[[Message two, with a number]].</strong> [[Why it matters.]]</li>
+    <li><strong>[[Message three, with a number]].</strong> [[Why it matters.]]</li>
+  </ol>
+  <div class="note warn"><strong>Main risk.</strong> [[Exposure in currency or percent, and the date it bites.]]</div>
+</section>
+
+<section id="performance">
+  <h2>Performance</h2>
+  <p class="lede">[[Actual against plan for the period. Source and cut-off date.]]</p>
+  <figure class="fig">
+    <p class="fig-title">[[Revenue ran above plan in every month except March]]</p>
+    <div id="perfChart"></div>
+    <figcaption>Source: [[system, report, date]]. Illustrative placeholder values.</figcaption>
+  </figure>
+  <figure class="fig">
+    <p class="fig-title">[[Services grew while product held flat]]</p>
+    <div id="mixChart"></div>
+    <figcaption>Source: [[system, report, date]]. Illustrative placeholder values.</figcaption>
+  </figure>
+  <h3>Variance to plan</h3>
+  <div class="tscroll"><table>
+    <thead><tr><th>Line</th><th class="n">Actual</th><th class="n">Plan</th><th class="n">Variance</th><th class="n">%</th><th>Driver</th></tr></thead>
+    <tbody>
+      <tr><td>[[Revenue]]</td><td class="n">4,800</td><td class="n">4,520</td><td class="n pos">+280</td><td class="n pos">+6.2%</td><td>[[Driver in one line]]</td></tr>
+      <tr><td>[[Cost of delivery]]</td><td class="n">2,832</td><td class="n">2,622</td><td class="n neg">+210</td><td class="n neg">+8.0%</td><td>[[Driver in one line]]</td></tr>
+      <tr class="total"><td>[[Gross profit]]</td><td class="n">1,968</td><td class="n">1,898</td><td class="n pos">+70</td><td class="n pos">+3.7%</td><td></td></tr>
+    </tbody></table></div>
+  <p class="small">Amounts in thousands of dollars. Variance sign: green is favourable, red is unfavourable.</p>
+</section>
+
+<section id="outlook">
+  <h2>Outlook</h2>
+  <p class="lede">[[What is projected, the horizon, and the reference line, such as target or budget.]]</p>
+  <figure class="fig">
+    <p class="fig-title">[[Base case reaches the target in Q3 2027; the downside case misses by $0.6M]]</p>
+    <div id="outlookChart"></div>
+    <figcaption>Projection, not forecast. Band shows downside to upside. Illustrative placeholder values.</figcaption>
+  </figure>
+  <h3>Assumptions</h3>
+  <p class="small">Rows marked anchor tie to a sourced figure. The rest are assumptions.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Parameter</th><th class="n">Downside</th><th class="n">Base</th><th class="n">Upside</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>[[Growth rate]]</td><td class="n">2%</td><td class="n">5%</td><td class="n">8%</td><td>Anchor: [[source]]</td></tr>
+      <tr><td>[[Margin]]</td><td class="n">38%</td><td class="n">41%</td><td class="n">43%</td><td>Assumption</td></tr>
+    </tbody></table></div>
+  <h3>Sensitivity</h3>
+  <div class="tscroll"><table>
+    <thead><tr><th>Change in [[driver]]</th><th class="n">Effect on [[outcome]]</th></tr></thead>
+    <tbody>
+      <tr><td>+1 point</td><td class="n pos">+$120k</td></tr>
+      <tr><td>&minus;1 point</td><td class="n neg">&minus;$120k</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="risks">
+  <h2>Risks</h2>
+  <p class="lede">Ranked by exposure. Owner and next step are named for each.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Risk</th><th>Rating</th><th class="n">Exposure</th><th>Owner</th><th>Mitigation and date</th></tr></thead>
+    <tbody>
+      <tr><td>[[Risk one]]</td><td><span class="tag t-bad">High</span></td><td class="n">$600k</td><td>[[Name]]</td><td>[[Action, date]]</td></tr>
+      <tr><td>[[Risk two]]</td><td><span class="tag t-warn">Medium</span></td><td class="n">$200k</td><td>[[Name]]</td><td>[[Action, date]]</td></tr>
+      <tr><td>[[Risk three]]</td><td><span class="tag t-ok">Low</span></td><td class="n">$40k</td><td>[[Name]]</td><td>[[Action, date]]</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="decisions">
+  <h2>Decisions requested</h2>
+  <div class="tscroll"><table>
+    <thead><tr><th>#</th><th>Decision</th><th>Recommendation</th><th class="n">Cost or impact</th><th>Needed by</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>[[Decision]]</td><td>[[Recommendation and the alternative rejected]]</td><td class="n">[[$0]]</td><td>[[Date]]</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="appendix">
+  <h2>Appendix</h2>
+  <div class="cols">
+    <div>
+      <h3><span class="tag t-ok">Verified</span> Known facts</h3>
+      <ul class="clean"><li>[[Fact, with source.]]</li></ul>
+    </div>
+    <div>
+      <h3><span class="tag t-warn">Check</span> Not yet verified</h3>
+      <ul class="clean"><li>[[Item, and what would verify it.]]</li></ul>
+    </div>
+  </div>
+  <h3>Definitions and method</h3>
+  <ul class="clean">
+    <li>[[Metric definitions, period boundaries, currency, rounding.]]</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul class="clean small"><li><a href="[[https://example.com]]">[[Publisher, title]]</a></li></ul>
+</section>
+
+<footer>
+  [[Confidentiality line.]] Figures are as of [[date]]. This file is self-contained and loads nothing from the internet.
+</footer>
+</main>
+
+<script src="base.js"></script>
+<script>
+Doc.cfg.symbol = "$";
+// Illustrative placeholder values. Replace with real data and keep the source in each figcaption.
+Doc.line("perfChart", {
+  label: "Monthly revenue, actual against plan",
+  x: ["Jan","Feb","Mar","Apr","May","Jun"],
+  series: [
+    {name: "Actual", values: [700, 760, 790, 810, 850, 890].map(v => v*1000)},
+    {name: "Plan",   values: [720, 740, 800, 790, 810, 860].map(v => v*1000), dash: true, color: "var(--c5)"}
+  ]
+});
+Doc.stacked("mixChart", {
+  label: "Revenue mix by quarter",
+  x: ["Q1","Q2","Q3","Q4"],
+  series: [
+    {name: "Product",  values: [2.1,2.1,2.2,2.1].map(v => v*1e6)},
+    {name: "Services", values: [1.2,1.5,1.9,2.4].map(v => v*1e6)},
+    {name: "Other",    values: [0.3,0.3,0.4,0.3].map(v => v*1e6)}
+  ]
+});
+Doc.line("outlookChart", {
+  label: "Revenue projection with downside and upside band",
+  x: ["Q4","Q1","Q2","Q3","Q4","Q1","Q2"],
+  series: [{name: "Base", values: [4.8,5.0,5.3,5.6,5.9,6.2,6.5].map(v => v*1e6)}],
+  band: {name: "Downside to upside", low: [4.8,4.9,5.0,5.1,5.2,5.3,5.4].map(v => v*1e6), high: [4.8,5.1,5.6,6.0,6.5,7.0,7.5].map(v => v*1e6)},
+  ref: {value: 6e6, label: "Target $6.0M"}
+});
+</script>
+</body>
+</html>

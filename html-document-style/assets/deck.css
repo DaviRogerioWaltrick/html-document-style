@@ -1,0 +1,64 @@
+/* html-document-style / deck.css
+   Slide layout. Load after base.css. Reuses base tokens, tables, tags, notes, kpis and charts.
+   Extension of the base style. */
+
+html{scroll-padding-top:0}
+body.deck-body{overflow:hidden}
+.deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;
+  padding:7vh 8vw 9vh;background:var(--bg);border-bottom:1px solid var(--line);counter-increment:slide}
+.slide:nth-child(even){background:var(--surface)}
+.slide > .inner{width:100%;max-width:1120px;margin:0 auto}
+
+/* type scale */
+.slide h1{margin:0 0 12px;font-size:clamp(32px,4.6vw,56px);line-height:1.1;letter-spacing:-.5px}
+.slide h2{margin:0 0 6px;font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.2px}   /* action title: states the finding */
+.slide h3{margin:22px 0 8px;font-size:clamp(16px,1.6vw,20px)}
+.slide p,.slide li{font-size:clamp(16px,1.7vw,22px);line-height:1.5}
+.slide .lede{font-size:clamp(15px,1.5vw,19px);color:var(--muted);margin:0 0 20px}
+.slide table{font-size:clamp(13px,1.3vw,17px)}
+.slide ul.clean,.slide ol.clean{padding-left:1.2em}
+.slide ul.clean li{margin:.45em 0}
+.slide .kpi .v{font-size:clamp(26px,3.4vw,44px)}
+.slide .kpi .l{font-size:clamp(11px,1vw,13px)}
+.slide .kpi .s,.slide .kpi .d{font-size:clamp(12px,1.1vw,15px)}
+.slide .chart{max-height:52vh}
+.slide .chart text{font-size:16px}   /* chart units scale with the viewBox, so slides need larger labels */
+.slide .note{font-size:clamp(14px,1.4vw,18px)}
+.slide .small{font-size:clamp(12px,1.1vw,15px)}
+
+/* slide types */
+.slide.title{background:var(--brand);color:var(--brand-ink);border-bottom:0}
+.slide.title .lede,.slide.title p{color:rgba(255,255,255,.85)}
+.slide.title .badges{margin-top:24px}
+.slide.divider{background:var(--accent-soft)}
+.slide.divider h2{font-size:clamp(30px,4.4vw,54px)}
+.slide.divider .kicker{font-size:clamp(13px,1.2vw,16px);font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.slide.decision{background:var(--surface)}
+.slide .split{display:grid;gap:4vw;grid-template-columns:1fr 1fr;align-items:start}
+.slide .split.wide-left{grid-template-columns:3fr 2fr}
+@media screen and (max-width:760px){.slide .split,.slide .split.wide-left{grid-template-columns:1fr}.slide{padding:6vh 6vw 9vh}}
+
+/* slide footer (section name, source, page number) */
+.slide .foot{position:absolute;left:8vw;right:8vw;bottom:2.6vh;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}
+.slide.title .foot{color:rgba(255,255,255,.7)}
+.slide .num::after{content:counter(slide)}
+
+/* speaker notes: hidden by default, toggled with the N key */
+.slide aside.notes{display:none;margin-top:18px;padding:10px 14px;border-left:4px solid var(--info);background:var(--info-soft);font-size:14px;border-radius:0 8px 8px 0}
+body.show-notes .slide aside.notes{display:block}
+
+/* chrome: progress bar, counter, theme button */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:20;transition:width .2s}
+#hud{position:fixed;right:14px;bottom:10px;z-index:20;display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px}
+#hud .theme{margin-left:0}
+
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  body.deck-body{overflow:visible}
+  .deck{height:auto;overflow:visible;scroll-snap-type:none}
+  .slide{height:7.5in;min-height:0;break-after:page;page-break-after:always;break-inside:avoid;padding:.6in .8in .7in;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #bar,#hud,.slide aside.notes{display:none !important}
+}

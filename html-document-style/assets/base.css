@@ -1,0 +1,145 @@
+/* html-document-style / base.css
+   Source of truth for tokens and components. Components marked "ext" extend the base set.
+   Do not edit per document. Add document-specific rules in a <style> block after this file. */
+
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#dde1e7;
+  --brand:#12355b; --brand-ink:#ffffff; --accent:#0b7a75; --accent-soft:#dff2f0;
+  --ok:#1d7a46; --ok-soft:#e3f4ea; --warn:#9a6200; --warn-soft:#fdf1d8; --bad:#a63030; --bad-soft:#fbe6e6;
+  --info:#1f5fa8; --info-soft:#e4eefa; --bar:#12355b; --bar2:#0b7a75; --goal:#a63030;
+  --c1:#12355b; --c2:#2c6fb0; --c3:#0b7a75; --c4:#6aa84f; --c5:#d49a1c; --c6:#c9742c; --c7:#a63030;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+/* Dark tokens are declared twice on purpose: once for the OS preference, once for the manual toggle. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161d; --surface:#18212b; --ink:#e6ebf1; --muted:#9aa7b6; --line:#2b3746;
+    --brand:#1d4a7c; --accent:#3cb3ab; --accent-soft:#16363a;
+    --ok:#5cc38a; --ok-soft:#17301f; --warn:#e3b25a; --warn-soft:#352a12; --bad:#ef8a8a; --bad-soft:#3a1d1d;
+    --info:#7ab2ec; --info-soft:#162a40; --bar:#5b9bd8; --bar2:#3cb3ab; --goal:#ef8a8a;
+    --c1:#5b9bd8; --c2:#8ab9e6; --c3:#3cb3ab; --c4:#8fce73; --c5:#e3b25a; --c6:#e39a5a; --c7:#ef8a8a;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161d; --surface:#18212b; --ink:#e6ebf1; --muted:#9aa7b6; --line:#2b3746;
+  --brand:#1d4a7c; --accent:#3cb3ab; --accent-soft:#16363a;
+  --ok:#5cc38a; --ok-soft:#17301f; --warn:#e3b25a; --warn-soft:#352a12; --bad:#ef8a8a; --bad-soft:#3a1d1d;
+  --info:#7ab2ec; --info-soft:#162a40; --bar:#5b9bd8; --bar2:#3cb3ab; --goal:#ef8a8a;
+  --c1:#5b9bd8; --c2:#8ab9e6; --c3:#3cb3ab; --c4:#8fce73; --c5:#e3b25a; --c6:#e39a5a; --c7:#ef8a8a;
+  --shadow:none;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--info)}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.small{font-size:12.5px;color:var(--muted)}
+.lede{color:var(--muted);margin:0 0 16px}
+
+/* ---------- header band ---------- */
+header.top{background:var(--brand);color:var(--brand-ink);padding:28px 16px 22px}
+header.top .wrap{padding:0}
+header.top h1{margin:0 0 4px;font-size:26px;letter-spacing:-.2px}
+header.top p{margin:0;opacity:.85}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);color:#fff}
+
+/* ---------- sticky tab navigation ---------- */
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 8px}
+nav.tabs a{white-space:nowrap;padding:12px 12px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a:hover,nav.tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.theme{margin-left:auto;font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:4px 9px;cursor:pointer;align-self:center}
+.theme:focus-visible,nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* ---------- section cards (page documents only) ---------- */
+main.page{padding:20px 0 60px}
+.page > section{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:18px 0;padding:22px 22px 18px;box-shadow:var(--shadow)}
+.page > section h2{margin:0 0 4px;font-size:20px}
+.page h3{margin:22px 0 8px;font-size:15.5px}
+
+/* ---------- layout helpers ---------- */
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.cols h3{margin-top:4px}
+@media (max-width:420px){.two,.cols{grid-template-columns:1fr}}
+
+/* ---------- KPI tiles ---------- */
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:22px;font-weight:700;margin-top:2px}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.kpi .d{font-size:12.5px;font-weight:700;margin-top:2px}      /* ext: delta line */
+.d.up,.pos{color:var(--ok)} .d.down,.neg{color:var(--bad)} .d.flat{color:var(--muted)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+caption{text-align:left;font-weight:600;padding:4px 0 6px;color:var(--ink)}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.35px;color:var(--muted);border-bottom:2px solid var(--line);background:transparent}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--line)}
+tr.hl td{background:var(--accent-soft)}
+.tscroll{overflow-x:auto}
+
+/* ---------- status tags ---------- */
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-bad{background:var(--bad-soft);color:var(--bad)}
+.t-info{background:var(--info-soft);color:var(--info)}
+
+/* ---------- callouts ---------- */
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px}
+.note.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.note.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.note.ok{border-left-color:var(--ok);background:var(--ok-soft)}            /* ext */
+.note.info{border-left-color:var(--info);background:var(--info-soft)}      /* ext */
+
+/* ext: decision request box, first element under the summary heading of any report or memo */
+.ask{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:0 0 18px}
+.ask .l{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--accent)}
+.ask p{margin:4px 0 0;font-size:16px}
+
+/* ---------- controls (segmented buttons that drive charts) ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;margin:10px 0 14px}
+.ctl label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.35px;margin-bottom:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;padding:6px 12px;border:0;background:var(--surface);color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* ---------- charts ---------- */
+.chart{width:100%;height:auto;display:block;margin:8px 0}
+.chart text{fill:var(--ink);font:12px system-ui,sans-serif}
+.chart .ax{fill:var(--muted)}
+.chart .halo{paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+figure.fig{margin:14px 0}                                                  /* ext */
+figure.fig > .fig-title{font-weight:700;font-size:15px;margin:0 0 2px}      /* ext: states the finding */
+figure.fig > figcaption{font-size:12.5px;color:var(--muted);margin-top:4px} /* ext: source and as-of date */
+
+/* ---------- lists ---------- */
+ul.clean,ol.clean{margin:6px 0;padding-left:20px}
+ul.clean li,ol.clean li{margin:3px 0}
+
+/* ---------- footer ---------- */
+footer{color:var(--muted);font-size:12.5px;padding:10px 0 40px}
+
+/* ---------- print ---------- */
+@media print{
+  nav.tabs,.controls,.theme{display:none}
+  body{background:#fff;color:#000;font-size:12px}
+  .page > section{box-shadow:none;break-inside:avoid-page;border-color:#bbb}
+  header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+  .badge{background:#eee;color:#000}
+}

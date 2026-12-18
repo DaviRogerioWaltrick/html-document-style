@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[[Deck title]]</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body class="deck-body">
+<!-- TEMPLATE: slide deck. One message per slide. The slide title states the finding. Keys: arrows, space, Home, End, N for notes. Print to PDF for 16:9 pages. -->
+<div id="bar"></div>
+<div id="hud"><span id="count"></span><button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">Theme</button></div>
+
+<main class="deck">
+
+<section class="slide title" id="s1">
+  <div class="inner">
+    <h1>[[Deck title]]</h1>
+    <p class="lede">[[Subtitle: audience, purpose, decision]]</p>
+    <div class="badges">
+      <span class="badge">[[Presenter]]</span>
+      <span class="badge">[[Date]]</span>
+      <span class="badge">[[Status]]</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide decision" id="s2">
+  <div class="inner">
+    <h2>[[The answer in one sentence: what we recommend and why]]</h2>
+    <p class="lede">[[Context in one sentence.]]</p>
+    <div class="ask"><div class="l">Decision requested</div><p>[[What you need approved, by whom, by when.]]</p></div>
+    <div class="grid kpis">
+      <div class="kpi"><div class="l">[[Metric]]</div><div class="v">$4.8M</div><div class="d up">+6.2% vs plan</div></div>
+      <div class="kpi"><div class="l">[[Metric]]</div><div class="v">41.0%</div><div class="d down">&minus;1.5 pts vs plan</div></div>
+      <div class="kpi"><div class="l">[[Metric]]</div><div class="v">14 mo</div><div class="d flat">Runway</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>[[Short deck name]]</span><span class="num"></span></div>
+  <aside class="notes">[[Speaker notes: what to say, the source of each number, the likely question.]]</aside>
+</section>
+
+<section class="slide divider" id="s3">
+  <div class="inner">
+    <div class="kicker">[[Section 1]]</div>
+    <h2>[[Section title]]</h2>
+  </div>
+  <div class="foot"><span>[[Short deck name]]</span><span class="num"></span></div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="inner">
+    <h2>[[Title states the finding, not the topic]]</h2>
+    <p class="lede">[[Qualifier: period, scope.]]</p>
+    <div class="split wide-left">
+      <div>
+        <div id="deckChart"></div>
+        <p class="small">Source: [[system, date]]. Illustrative placeholder values.</p>
+      </div>
+      <div>
+        <ul class="clean">
+          <li>[[Point with a number.]]</li>
+          <li>[[Point with a number.]]</li>
+          <li>[[Point with a number.]]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>[[Short deck name]]</span><span class="num"></span></div>
+  <aside class="notes">[[Speaker notes.]]</aside>
+</section>
+
+<section class="slide" id="s5">
+  <div class="inner">
+    <h2>[[Title states the finding]]</h2>
+    <div class="tscroll"><table>
+      <thead><tr><th>[[Option]]</th><th class="n">[[Cost]]</th><th class="n">[[Result]]</th><th>[[Verdict]]</th></tr></thead>
+      <tbody>
+        <tr><td>[[A]]</td><td class="n">0</td><td class="n">0</td><td><span class="tag t-bad">Reject</span></td></tr>
+        <tr class="hl"><td>[[B]]</td><td class="n">0</td><td class="n">0</td><td><span class="tag t-ok">Recommend</span></td></tr>
+        <tr><td>[[C]]</td><td class="n">0</td><td class="n">0</td><td><span class="tag t-warn">Fallback</span></td></tr>
+      </tbody></table></div>
+    <div class="note warn">[[Risk or constraint to state out loud.]]</div>
+  </div>
+  <div class="foot"><span>[[Short deck name]]</span><span class="num"></span></div>
+</section>
+
+<section class="slide decision" id="s6">
+  <div class="inner">
+    <h2>Next steps and decisions</h2>
+    <div class="tscroll"><table>
+      <thead><tr><th>Step</th><th>Owner</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>[[Step]]</td><td>[[Name]]</td><td>[[Date]]</td><td><span class="tag t-info">Planned</span></td></tr>
+      </tbody></table></div>
+    <h3>Verified and open</h3>
+    <div class="split">
+      <div><span class="tag t-ok">Verified</span><ul class="clean"><li>[[Fact.]]</li></ul></div>
+      <div><span class="tag t-warn">Check</span><ul class="clean"><li>[[Open item.]]</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>[[Short deck name]]</span><span class="num"></span></div>
+</section>
+
+</main>
+
+<script src="base.js"></script>
+<script src="deck.js"></script>
+<script>
+Doc.cfg.symbol = "$";
+Doc.line("deckChart", {
+  label: "Revenue, actual against plan",
+  x: ["Jan","Feb","Mar","Apr","May","Jun"],
+  series: [
+    {name: "Actual", values: [700,760,790,810,850,890].map(v => v*1000)},
+    {name: "Plan", values: [720,740,800,790,810,860].map(v => v*1000), dash: true, color: "var(--c5)"}
+  ]
+});
+</script>
+</body>
+</html>
